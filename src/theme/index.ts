@@ -49,13 +49,6 @@ export const theme = createTheme({
     shape: {
         borderRadius: 12,
     },
-    shadows: {
-        0: 'none',
-        1: colors.shadow.sm,
-        2: colors.shadow.md,
-        3: colors.shadow.lg,
-        4: colors.shadow.xl,
-    } as any,
     components: {
         MuiButton: {
             styleOverrides: {

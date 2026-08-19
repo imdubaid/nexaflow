@@ -1,6 +1,4 @@
-'use client';
-
-import { Box, Container, Typography, Stack, useTheme, useMediaQuery } from '@mui/material';
+import { Box, Container, Typography, Stack } from '@mui/material';
 
 const logos = [
     { name: 'Vertex', color: '#0A0E1A' },

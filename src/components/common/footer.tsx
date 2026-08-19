@@ -1,6 +1,5 @@
-'use client';
-
-import { Box, Container, Typography, Grid, Stack, Divider, useTheme, useMediaQuery } from '@mui/material';
+import { colors } from '@/theme/colors';
+import { Box, Container, Typography, Grid, Stack, Divider, alpha } from '@mui/material';
 
 const footerLinks = {
     Product: ['Platform', 'Solutions', 'Pricing'],
@@ -9,13 +8,10 @@ const footerLinks = {
 };
 
 export default function Footer() {
-    const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-
     return (
-        <Box sx={{ bgcolor: '#0A0E1A', color: '#FFFFFF', pt: { xs: 6, md: 8 }, pb: 4 }}>
+        <Box sx={{ bgcolor: 'primary.main', color: colors.base.white, pt: { xs: 6, md: 8 }, pb: 4 }}>
             <Container maxWidth='lg'>
-                <Grid container spacing={{ xs: 4, md: 6 }}>
+                <Grid container spacing={{ xs: 4, md: 6 }} sx={{ mb: 20 }}>
                     <Grid size={{ xs: 12, md: 4 }}>
                         <Typography
                             variant='h6'
@@ -30,8 +26,9 @@ export default function Footer() {
                         <Typography
                             variant='body2'
                             sx={{
-                                color: 'rgba(255,255,255,0.6)',
+                                color: colors.text.light,
                                 maxWidth: '300px',
+                                fontSize: 14,
                                 lineHeight: 1.6,
                             }}>
                             The operating layer for modern teams.
@@ -43,10 +40,11 @@ export default function Footer() {
                             <Typography
                                 variant='caption'
                                 sx={{
-                                    color: 'rgba(255,255,255,0.4)',
+                                    textTransform: 'capitalize',
+                                    color: colors.base.white,
                                     fontWeight: 600,
-                                    letterSpacing: '1px',
-                                    fontSize: { xs: '11px', md: '12px' },
+                                    letterSpacing: '0.5px',
+                                    fontSize: 14,
                                     display: 'block',
                                     mb: 2,
                                 }}>
@@ -59,12 +57,12 @@ export default function Footer() {
                                         component='a'
                                         href={`#${link.toLowerCase()}`}
                                         sx={{
-                                            color: 'rgba(255,255,255,0.7)',
-                                            fontSize: { xs: '14px', md: '15px' },
+                                            color: colors.text.light,
+                                            fontSize: 14,
                                             textDecoration: 'none',
                                             transition: 'color 0.2s ease',
                                             '&:hover': {
-                                                color: '#FFFFFF',
+                                                color: colors.base.white,
                                             },
                                         }}>
                                         {link}
@@ -75,7 +73,7 @@ export default function Footer() {
                     ))}
                 </Grid>
 
-                <Divider sx={{ my: 4, borderColor: 'rgba(255,255,255,0.1)' }} />
+                <Divider sx={{ my: 4, borderColor: alpha(colors.base.white, 0.1) }} />
 
                 <Box
                     sx={{
@@ -84,35 +82,38 @@ export default function Footer() {
                         justifyContent: 'space-between',
                         alignItems: { xs: 'flex-start', sm: 'center' },
                         gap: { xs: 2, sm: 0 },
+                        mb: 10,
                     }}>
                     <Typography
                         variant='caption'
                         sx={{
-                            color: 'rgba(255,255,255,0.4)',
+                            color: alpha(colors.base.white, 0.4),
                             fontSize: { xs: '12px', md: '14px' },
                         }}>
                         © 2024 NexaFlow. Design exercise.
                     </Typography>
-                    <Stack direction='row' spacing={3}>
+                    <Stack direction='row' spacing={0.5}>
                         <Typography
                             component='a'
                             href='#privacy'
                             sx={{
-                                color: 'rgba(255,255,255,0.4)',
-                                fontSize: { xs: '12px', md: '14px' },
+                                color: alpha(colors.base.white, 0.4),
+                                fontSize: 12,
                                 textDecoration: 'none',
-                                '&:hover': { color: 'rgba(255,255,255,0.7)' },
                             }}>
                             Privacy
+                        </Typography>
+
+                        <Typography component={'span'} sx={{ fontSize: 12, color: alpha(colors.base.white, 0.4) }}>
+                            ·
                         </Typography>
                         <Typography
                             component='a'
                             href='#terms'
                             sx={{
-                                color: 'rgba(255,255,255,0.4)',
-                                fontSize: { xs: '12px', md: '14px' },
+                                color: alpha(colors.base.white, 0.4),
+                                fontSize: 12,
                                 textDecoration: 'none',
-                                '&:hover': { color: 'rgba(255,255,255,0.7)' },
                             }}>
                             Terms
                         </Typography>

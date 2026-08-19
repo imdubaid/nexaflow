@@ -1,8 +1,5 @@
-import Overline from '@/components/ui/overline';
 import { colors } from '@/theme/colors';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
-
-const color = colors.pages.home;
 
 function CTA() {
     return (

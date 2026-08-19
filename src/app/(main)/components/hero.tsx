@@ -1,6 +1,5 @@
-'use client';
-
-import { Box, Typography, Button, Stack, Chip, Container } from '@mui/material';
+import { colors } from '@/theme/colors';
+import { Box, Typography, Button, Stack, Container } from '@mui/material';
 
 export default function Hero() {
     return (
@@ -25,20 +24,16 @@ export default function Hero() {
                     }}>
                     {/* Left Content */}
                     <Box sx={{ maxWidth: { xs: '100%', lg: '580px' } }}>
-                        <Chip
-                            label='AI-POWERED OPERATIONS PLATFORM'
+                        <Typography
+                            variant='body2'
                             sx={{
                                 mb: 3,
-                                bgcolor: 'rgba(79, 143, 255, 0.1)',
-                                color: '#4F8FFF',
+                                color: colors.accent.lavender,
                                 fontWeight: 600,
-                                fontSize: '12px',
                                 letterSpacing: '0.5px',
-                                borderRadius: 1,
-                                px: 2,
-                                py: 0.5,
-                            }}
-                        />
+                            }}>
+                            AI-POWERED OPERATIONS PLATFORM
+                        </Typography>
 
                         <Typography
                             variant='h1'

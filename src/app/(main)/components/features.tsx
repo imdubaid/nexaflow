@@ -20,7 +20,7 @@ export default function Features() {
         <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: color.background.navyblue, color: '#FFFFFF' }}>
             <Container maxWidth='lg'>
                 <Stack spacing={2.5} sx={{ mb: 6 }}>
-                    <Overline sx={{ color: '#a78bfa' }}>The Platform</Overline>
+                    <Overline sx={{ color: colors.accent.lavender }}>The Platform</Overline>
 
                     <Typography
                         variant='h1'

@@ -19,6 +19,7 @@ export const colors = {
     accent: {
         purple: '#7c3aed',
         cyan: '#00D4FF',
+        lavender: '#a78bfa',
     },
 
     surface: {
