@@ -8,9 +8,9 @@ const logos = [
     { name: 'LUMEN', color: '#FF6B6B' },
 ];
 
-export default function TrustedBy() {
+export default function Trust() {
     return (
-        <Box sx={{ py: { xs: 6, md: 8 }, bgcolor: '#FFFFFF' }}>
+        <Box sx={{ py: { xs: 6, md: 8 }, bgcolor: 'background.default' }}>
             <Container maxWidth='lg'>
                 <Typography
                     variant='caption'
@@ -18,8 +18,7 @@ export default function TrustedBy() {
                         display: 'block',
                         textAlign: 'center',
                         color: 'text.secondary',
-                        letterSpacing: '1px',
-                        fontSize: 13,
+                        letterSpacing: '0.4px',
                         mb: 4,
                     }}>
                     TRUSTED BY MODERN TEAMS

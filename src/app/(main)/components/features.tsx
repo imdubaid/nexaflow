@@ -1,26 +1,28 @@
 import { Box, Container, Typography, Grid, Card, Stack } from '@mui/material';
 import Overline from '@/components/ui/overline';
-import { colors } from '@/theme/colors';
+import Workflow from './svg/workflow';
+import React from 'react';
+import Insights from './svg/insights';
 
 const features = [
     {
         title: 'Workflow automation',
         description: 'Build repeatable workflows with agents, conditions and actions.',
+        svgElement: Workflow,
     },
     {
         title: 'Intelligent insights',
         description: 'Turn operational data into clear actions with near-term dashboards.',
+        svgElement: Insights,
     },
 ];
 
-const color = colors.pages.home;
-
 export default function Features() {
     return (
-        <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: color.background.navyblue, color: '#FFFFFF' }}>
+        <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: 'background.navyblue', color: 'common.white' }}>
             <Container maxWidth='lg'>
                 <Stack spacing={2.5} sx={{ mb: 6 }}>
-                    <Overline sx={{ color: colors.accent.lavender }}>The Platform</Overline>
+                    <Overline sx={{ color: 'accent.purple.main' }}>The Platform</Overline>
 
                     <Typography
                         variant='h1'
@@ -46,7 +48,7 @@ export default function Features() {
                             <Grid size={{ xs: 12, md: 6 }} key={index}>
                                 <Card
                                     sx={{
-                                        bgcolor: colors.surface.card,
+                                        bgcolor: 'surface.navyblue',
                                         p: { xs: 4, md: 5 },
                                         borderRadius: 1,
                                         backgroundImage: 'none',
@@ -72,12 +74,26 @@ export default function Features() {
                                         variant='body2'
                                         sx={{
                                             fontSize: 15,
-                                            color: colors.text.light,
+                                            color: 'text.secondary',
                                             lineHeight: 1.6,
                                             maxWidth: 300,
                                         }}>
                                         {feature.description}
                                     </Typography>
+
+                                    <Box
+                                        sx={{
+                                            mt: 3,
+                                            width: '100%',
+                                            height: { xs: 120, sm: 140 },
+                                            borderRadius: 1,
+                                            overflow: 'hidden',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                        }}>
+                                        {React.createElement(feature.svgElement, {})}
+                                    </Box>
                                 </Card>
                             </Grid>
                         );

@@ -1,4 +1,4 @@
-import { colors } from '@/theme/colors';
+import theme from '@/theme';
 import { Box, Container, Typography, Grid, Stack, Divider, alpha } from '@mui/material';
 
 const footerLinks = {
@@ -9,7 +9,7 @@ const footerLinks = {
 
 export default function Footer() {
     return (
-        <Box sx={{ bgcolor: 'primary.main', color: colors.base.white, pt: { xs: 6, md: 8 }, pb: 4 }}>
+        <Box sx={{ bgcolor: 'primary.main', color: 'common.white', pt: { xs: 6, md: 8 }, pb: 4 }}>
             <Container maxWidth='lg'>
                 <Grid container spacing={{ xs: 4, md: 6 }} sx={{ mb: 20 }}>
                     <Grid size={{ xs: 12, md: 4 }}>
@@ -26,7 +26,7 @@ export default function Footer() {
                         <Typography
                             variant='body2'
                             sx={{
-                                color: colors.text.light,
+                                color: 'text.secondary',
                                 maxWidth: '300px',
                                 fontSize: 14,
                                 lineHeight: 1.6,
@@ -41,7 +41,7 @@ export default function Footer() {
                                 variant='caption'
                                 sx={{
                                     textTransform: 'capitalize',
-                                    color: colors.base.white,
+                                    color: 'common.white',
                                     fontWeight: 600,
                                     letterSpacing: '0.5px',
                                     fontSize: 14,
@@ -57,12 +57,12 @@ export default function Footer() {
                                         component='a'
                                         href={`#${link.toLowerCase()}`}
                                         sx={{
-                                            color: colors.text.light,
+                                            color: 'text.secondary',
                                             fontSize: 14,
                                             textDecoration: 'none',
                                             transition: 'color 0.2s ease',
                                             '&:hover': {
-                                                color: colors.base.white,
+                                                color: 'common.white',
                                             },
                                         }}>
                                         {link}
@@ -73,7 +73,7 @@ export default function Footer() {
                     ))}
                 </Grid>
 
-                <Divider sx={{ my: 4, borderColor: alpha(colors.base.white, 0.1) }} />
+                <Divider sx={{ my: 4, borderColor: alpha(theme.palette.common.white, 0.1) }} />
 
                 <Box
                     sx={{
@@ -87,7 +87,7 @@ export default function Footer() {
                     <Typography
                         variant='caption'
                         sx={{
-                            color: alpha(colors.base.white, 0.4),
+                            color: alpha(theme.palette.common.white, 0.4),
                             fontSize: { xs: '12px', md: '14px' },
                         }}>
                         © 2024 NexaFlow. Design exercise.
@@ -97,21 +97,21 @@ export default function Footer() {
                             component='a'
                             href='#privacy'
                             sx={{
-                                color: alpha(colors.base.white, 0.4),
+                                color: alpha(theme.palette.common.white, 0.4),
                                 fontSize: 12,
                                 textDecoration: 'none',
                             }}>
                             Privacy
                         </Typography>
 
-                        <Typography component={'span'} sx={{ fontSize: 12, color: alpha(colors.base.white, 0.4) }}>
+                        <Typography component={'span'} sx={{ fontSize: 12, color: alpha(theme.palette.common.white, 0.4) }}>
                             ·
                         </Typography>
                         <Typography
                             component='a'
                             href='#terms'
                             sx={{
-                                color: alpha(colors.base.white, 0.4),
+                                color: alpha(theme.palette.common.white, 0.4),
                                 fontSize: 12,
                                 textDecoration: 'none',
                             }}>

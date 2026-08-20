@@ -1,12 +1,9 @@
 import Overline from '@/components/ui/overline';
-import { colors } from '@/theme/colors';
 import { Box, Container, Stack, Typography } from '@mui/material';
 
-const color = colors.pages.home;
-
-function Customer() {
+function Testimonial() {
     return (
-        <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: color.background.magnolia }}>
+        <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: 'background.cloudbreak' }}>
             <Container maxWidth='lg'>
                 <Stack spacing={4} sx={{ justifyContent: 'center', alignItems: 'center' }}>
                     <Overline>CUSTOMER STORY</Overline>
@@ -35,17 +32,16 @@ function Customer() {
                             variant='h1'
                             sx={{
                                 fontSize: 50,
-                                color: colors.accent.purple,
+                                color: 'accent.purple.dark',
                             }}>
                             41%
                         </Typography>
                         <Typography
-                            variant='body2'
+                            variant='caption'
                             sx={{
-                                fontSize: 14,
                                 color: 'text.secondary',
                             }}>
-                            Sarah Chen · COO, Northstar
+                            less time spent on manual processes
                         </Typography>
                     </Stack>
                 </Stack>
@@ -54,4 +50,4 @@ function Customer() {
     );
 }
 
-export default Customer;
+export default Testimonial;

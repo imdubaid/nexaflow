@@ -1,38 +1,75 @@
 import { createTheme } from '@mui/material/styles';
-import { colors } from './colors';
-import { typography } from './typography';
 
 export const theme = createTheme({
     palette: {
         primary: {
-            main: colors.primary.main,
-            light: colors.primary.light,
-            dark: colors.primary.dark,
+            light: '#1A1A3E',
+            main: '#0A0E1A',
+            dark: '#050812',
         },
+
         secondary: {
-            main: colors.secondary.main,
-            light: colors.secondary.light,
-            dark: colors.secondary.dark,
+            light: '#F8FAFC',
+            main: '#FFFFFF',
+            dark: '#E2E8F0',
         },
+
+        accent: {
+            purple: {
+                light: '#ddd6fe',
+                main: '#a78bfa',
+                dark: '#7c3aed',
+            },
+            blue: { main: '#60a5fa' },
+        },
+
+        gradient: {
+            voilet: `linear-gradient(135deg, #111827 0%, #312e81 55%, #7c3aed 100%);`,
+        },
+
         background: {
-            default: colors.background.default,
-            paper: colors.background.paper,
+            default: '#FFFFFF',
+            paper: '#F8F9FC',
+            navyblue: '#121727',
+            cloudbreak: '#f5f3ff',
+            drwhite: '#fafafa',
         },
+
+        surface: {
+            navyblue: '#202837',
+        },
+
         text: {
-            primary: colors.text.primary,
-            secondary: colors.text.secondary,
+            primary: '#1A1A2E',
+            secondary: '#6b7280',
         },
     },
+
     typography: {
-        fontFamily: typography.fontFamily,
-        h1: typography.h1,
-        h2: typography.h2,
-        h3: typography.h3,
-        h4: typography.h4,
-        body1: typography.body1,
-        body2: typography.body2,
-        caption: typography.caption,
-        button: typography.button,
+        fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        h1: {
+            fontSize: 56,
+            fontWeight: 700,
+            lineHeight: 1.1,
+            letterSpacing: '-0.02em',
+        },
+        body1: {
+            fontSize: 18,
+            lineHeight: 1.6,
+        },
+        body2: {
+            fontSize: 16,
+            lineHeight: 1.5,
+        },
+        caption: {
+            fontSize: 14,
+            lineHeight: 1.5,
+        },
+        button: {
+            fontSize: 16,
+            fontWeight: 600,
+            textTransform: 'none',
+        },
     },
     breakpoints: {
         keys: ['xs', 'sm', 'md', 'xm', 'lg', 'xl', 'mx'],
@@ -52,39 +89,44 @@ export const theme = createTheme({
     components: {
         MuiButton: {
             styleOverrides: {
-                root: {
-                    borderRadius: 8,
-                    textTransform: 'none',
-                    fontWeight: 600,
+                root: ({ theme }) => ({
+                    borderRadius: 24,
                     padding: '12px 24px',
-                },
-                colorPrimary: {
-                    backgroundColor: colors.primary.main,
-                    '&:hover': {
-                        backgroundColor: colors.primary.light,
+
+                    [theme.breakpoints.down('md')]: {
+                        fontSize: 14,
+                        fontWeight: 500,
                     },
-                },
-                colorSecondary: {
-                    backgroundColor: colors.secondary.main,
-                    '&:hover': {
-                        backgroundColor: colors.secondary.dark,
-                    },
-                },
-                outlined: {
-                    borderColor: colors.border.default,
-                    '&:hover': {
-                        borderColor: colors.primary.main,
-                    },
-                },
+                }),
             },
         },
         MuiCard: {
             styleOverrides: {
                 root: {
                     borderRadius: 16,
-                    boxShadow: colors.shadow.md,
+                    boxShadow: '0 4px 6px rgba(0,0,0,0.07)',
                     padding: '24px',
                 },
+            },
+        },
+
+        MuiTypography: {
+            styleOverrides: {
+                body1: ({ theme }) => ({
+                    [theme.breakpoints.down('md')]: {
+                        fontSize: 16,
+                    },
+                }),
+                body2: ({ theme }) => ({
+                    [theme.breakpoints.down('md')]: {
+                        fontSize: 14,
+                    },
+                }),
+                caption: ({ theme }) => ({
+                    [theme.breakpoints.down('md')]: {
+                        fontSize: 12,
+                    },
+                }),
             },
         },
     },

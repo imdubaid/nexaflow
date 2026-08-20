@@ -3,10 +3,9 @@
 import Box from '@mui/material/Box';
 import Hero from './components/hero';
 import Features from './components/features';
-import Operations from './components/operation';
-import TrustedBy from './components/trusted-by';
-import WhyNexaflow from './components/why-nexaflow';
-import Customer from './components/customer';
+import Trust from './components/trust';
+import ProblemValue from './components/problem-value';
+import Testimonial from './components/testimonial';
 import CTA from './components/cta';
 
 // Loading component
@@ -16,20 +15,13 @@ export default function Home() {
         <Box
             sx={{
                 minHeight: '100vh',
-                backgroundColor: '#FFFFFF',
+                backgroundColor: 'background.default',
             }}>
             <Hero />
-
-            <TrustedBy />
-
-            <WhyNexaflow />
-
-            <Operations />
-
+            <Trust />
+            <ProblemValue />
             <Features />
-
-            <Customer />
-
+            <Testimonial />
             <CTA />
         </Box>
     );

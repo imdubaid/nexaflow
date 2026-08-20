@@ -1,7 +1,21 @@
 'use client';
 
 import { useState } from 'react';
-import { AppBar, Toolbar, Typography, Button, Box, IconButton, Drawer, List, ListItem, ListItemText, useMediaQuery, useTheme } from '@mui/material';
+import {
+    AppBar,
+    Toolbar,
+    Typography,
+    Button,
+    Box,
+    IconButton,
+    Drawer,
+    List,
+    ListItem,
+    ListItemText,
+    useMediaQuery,
+    useTheme,
+    alpha,
+} from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
@@ -74,15 +88,14 @@ export default function Navbar() {
                 position='sticky'
                 elevation={0}
                 sx={{
-                    bgcolor: 'rgba(255,255,255,0.95)',
+                    bgcolor: alpha(theme.palette.common.white, 0.95),
                     backdropFilter: 'blur(12px)',
-                    borderBottom: '1px solid rgba(0,0,0,0.05)',
+                    borderBottom: `1px solid ${alpha(theme.palette.common.white, 0.05)}`,
                 }}>
                 <Toolbar
                     sx={{
                         width: theme => `min(98%, ${theme.breakpoints.values.lg}px)`,
                         mx: 'auto',
-                        px: { xs: 2, lg: 0 },
                         height: { xs: 64, md: 72 },
                         justifyContent: 'space-between',
                     }}>
